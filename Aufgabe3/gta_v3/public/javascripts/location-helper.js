@@ -51,9 +51,9 @@ class LocationHelper {
      */
     static findLocation(callback) {
         // echte Location API verwenden
-        // const geoLocationApi = navigator.geolocation
+        const geoLocationApi = navigator.geolocation
         // Mock-Location API verwenden
-        const geoLocationApi = GEOLOCATION_API;
+        // const geoLocationApi = GEOLOCATION_API;
 
         if (!geoLocationApi) {
             throw new Error("The GeoLocation API is unavailable.");

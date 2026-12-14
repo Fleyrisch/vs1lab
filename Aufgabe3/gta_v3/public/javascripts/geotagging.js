@@ -30,7 +30,11 @@ function updateLocation() {
         // Karte anzeigen
         const mapManager = new MapManager();
         mapManager.initMap(latitude, longitude);
-        mapManager.updateMarkers(latitude, longitude);
+
+        const mapElement = document.getElementById("map");
+        const tags = JSON.parse(mapElement.dataset.tags || "[]");
+
+        mapManager.updateMarkers(latitude, longitude, tags);
 
         // Platzhalter entfernen
         document.getElementById("mapView").remove();
