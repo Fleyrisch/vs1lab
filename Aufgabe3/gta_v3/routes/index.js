@@ -31,6 +31,11 @@ const GeoTag = require('../models/geotag');
 // eslint-disable-next-line no-unused-vars
 const GeoTagStore = require('../models/geotag-store');
 
+const GeoTagExamples = require('../models/geotag-examples');
+
+const geoTagStore = GeoTagExamples.createStore();
+const searchRadius = 1; // Kilometer
+
 /**
  * Route '/' for HTTP 'GET' requests.
  * (https://expressjs.com/en/4x/api/application/#appget)
@@ -42,7 +47,11 @@ const GeoTagStore = require('../models/geotag-store');
 
 // TODO: extend the following route example if necessary
 router.get('/', (req, res) => {
-  res.render('index', { taglist: [] })
+  res.render('index', {
+    taglist: [],
+    latitude: '',
+    longitude: ''
+  });
 });
 
 /**
@@ -60,7 +69,23 @@ router.get('/', (req, res) => {
  * by radius around a given location.
  */
 
-// TODO: ... your code here ...
+router.post('/tagging', (req, res) => {
+  // Eingabefelder in Variablen speichern 
+  const name = req.body.name;
+  const latitude = Number(req.body.latitude); // Number() wandelt String in Zahl um
+  const longitude = Number(req.body.longitude);
+  const hashtag = req.body.hashtag;
+
+  // GeoTag-Objekt erstellen und in den Store hinzufügen
+  const newGeoTag = new GeoTag(name, latitude, longitude, hashtag);
+  geoTagStore.addGeoTag(newGeoTag);
+
+  // GeoTags in der Nähe (1km) des neuen Tags abrufen
+  const location = { latitude, longitude };
+  const taglist = geoTagStore.getNearbyGeoTags(location, searchRadius);
+
+  res.render('index', { taglist, latitude, longitude });
+});
 
 /**
  * Route '/discovery' for HTTP 'POST' requests.
@@ -78,6 +103,27 @@ router.get('/', (req, res) => {
  * by radius and keyword.
  */
 
-// TODO: ... your code here ...
+router.post('/discovery', (req, res) => {
+  // Eingabefelder in Variablen speichern
+  const latitude = Number(req.body.latitude);
+  const longitude = Number(req.body.longitude);
+  const keyword = req.body.search.trim(); // trim() entfernt Leerzeichen am Anfang und Ende des Strings
 
+  const location = { latitude, longitude };
+  let taglist;
+
+  // Suche nach Begriff
+  if (keyword !== '') {
+    taglist = geoTagStore.searchNearbyGeoTags(
+      location,
+      searchRadius,
+      keyword
+    );
+    // Suche ohne Begriff
+  } else {
+    taglist = geoTagStore.getNearbyGeoTags(location, searchRadius);
+  }
+
+  res.render('index', { taglist, latitude, longitude });
+});
 module.exports = router;

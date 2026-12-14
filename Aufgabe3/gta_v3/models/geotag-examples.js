@@ -11,6 +11,11 @@
  * TODO: populate your InMemoryGeoTagStore with these tags
  * 
  */
+
+// Module importieren
+const GeoTag = require('./geotag');
+const GeoTagStore = require('./geotag-store');
+
 class GeoTagExamples {
     /**
      * Provides some geoTag data
@@ -29,6 +34,18 @@ class GeoTagExamples {
             ['Building B', 49.016843, 8.391372, '#campus'],
             ['Building K', 49.013190, 8.392090, '#campus'],
         ];
+    }
+
+    static createStore() {
+        const store = new GeoTagStore();
+
+        GeoTagExamples.tagList.forEach(function (data) { // data = ['Castle', 49...], dann ['IWI', 49...], ...
+            const [name, latitude, longitude, hashtag] = data; // Array-Destructuring: name = 'Castle', latitude = 49..., ...
+            const geoTag = new GeoTag(name, latitude, longitude, hashtag); // GeoTag-Objekt erstellen
+            store.addGeoTag(geoTag); // GeoTag-Objekt in den Store hinzufügen
+        });
+
+        return store;
     }
 }
 

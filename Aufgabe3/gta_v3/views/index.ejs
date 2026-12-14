@@ -38,10 +38,11 @@
                     <legend>Add a new GeoTag</legend>
 
                     <label for="taggingLatitude">Latitude:</label>
-                    <input id="taggingLatitude" name="latitude" type="number" value="48.97004" readonly />
-
+                    <input id="taggingLatitude" name="latitude" type="number" value="<%= latitude %>" readonly /> 
+                    <!-- <%= latitude %> wird von EJS mit Wert aus vorgegebener Route ersetzt -->
+                    
                     <label for="taggingLongitude">Longitude:</label>
-                    <input id="taggingLongitude" name="longitude" type="number" value="8.40326" readonly />
+                    <input id="taggingLongitude" name="longitude" type="number" value="<%= longitude %>" readonly />
 
                     <label for="name">Name:</label>
                     <input id="name" name="name" type="text" pattern="[A-Za-z]{1,10}" placeholder="e.g. Central Berlin"
@@ -72,8 +73,8 @@
                     <input id="search" name="search" type="text" placeholder="e.g. Berlin" />
 
                     <!-- Versteckte Felder für Latitude und Longitude-->
-                    <input id="discoveryLatitude" name="latitude" type="hidden" value="" />
-                    <input id="discoveryLongitude" name="longitude" type="hidden" value="" />
+                    <input id="discoveryLatitude" name="latitude" type="hidden" value="<%= latitude %>" />
+                    <input id="discoveryLongitude" name="longitude" type="hidden" value="<%= longitude %>" />
 
                     <input type="submit" value="Search" />
 
@@ -92,7 +93,7 @@
                     </ul>
                 </div>
 
-                <div id="map" class="discovery__map col-6">
+                <div id="map" class="discovery__map col-6" data-tags="<%= JSON.stringify(taglist) %>"> </div>>
                     <img src="./images/mapview.jpg" alt="a map with locations" id="mapView" />
                     <span>Result map</span>
                 </div>
@@ -108,7 +109,9 @@
     <!-- Load JavaScripts
     ================================================== -->
     <!-- Placed at the end of the document so the pages load faster -->
-    <script src="./javascripts/geotagging.js"></script>
+    <script src="/javascripts/location-helper.js"></script>
+    <script src="/javascripts/map-manager.js"></script>
+    <script src="/javascripts/geotagging.js"></script>
 
 </body>
 

@@ -1,5 +1,17 @@
 // File origin: VS1LAB A2
 
+// Test-Mock: liefert immer den Standort von „IWI“
+const GEOLOCATION_API = {
+    getCurrentPosition(onSuccess) {
+        onSuccess({
+            coords: {
+                "latitude": 49.013790,
+                "longitude": 8.390071
+            }
+        });
+    }
+};
+
 /**
  * A class to help using the HTML5 Geolocation API.
  */
@@ -38,7 +50,10 @@ class LocationHelper {
      * @param {*} callback a function that will be called with a LocationHelper instance as parameter, that has the current location details
      */
     static findLocation(callback) {
+        // echte Location API verwenden
         const geoLocationApi = navigator.geolocation
+        // Mock-Location API verwenden
+        // const geoLocationApi = GEOLOCATION_API;
 
         if (!geoLocationApi) {
             throw new Error("The GeoLocation API is unavailable.");
