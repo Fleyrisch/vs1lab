@@ -44,6 +44,10 @@ app.use(express.urlencoded({ extended: false }));
 
 // TODO: ... your code here ...
 
+// __dirname = Verzeichnis von app.js
+// path.join() = Verzeichnis mit public zusammenfügen
+app.use(express.static(path.join(__dirname, 'public')));
+
 // Set dedicated script for routing
 app.use('/', indexRouter);
 
