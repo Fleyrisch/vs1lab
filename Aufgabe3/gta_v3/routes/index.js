@@ -47,7 +47,11 @@ const searchRadius = 1; // Kilometer
 
 // TODO: extend the following route example if necessary
 router.get('/', (req, res) => {
-  res.render('index', { taglist: [] })
+  res.render('index', {
+    taglist: [],
+    latitude: '',
+    longitude: ''
+  });
 });
 
 /**
@@ -80,7 +84,7 @@ router.post('/tagging', (req, res) => {
   const location = { latitude, longitude };
   const taglist = geoTagStore.getNearbyGeoTags(location, searchRadius);
 
-  res.render('index', { taglist });
+  res.render('index', { taglist, latitude, longitude });
 });
 
 /**
@@ -115,11 +119,11 @@ router.post('/discovery', (req, res) => {
       searchRadius,
       keyword
     );
-  // Suche ohne Begriff
+    // Suche ohne Begriff
   } else {
     taglist = geoTagStore.getNearbyGeoTags(location, searchRadius);
   }
 
-  res.render('index', { taglist });
+  res.render('index', { taglist, latitude, longitude });
 });
 module.exports = router;
